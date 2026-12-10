@@ -7876,7 +7876,7 @@ a.anchor-link {
 <p>L'objectif est de se placer dans une situation professionnelle concrète, en considérant que l'entreprise souhaite développer son activité sur le marché européen. L'analyse vise notamment à mieux comprendre les caractéristiques et les comportements de sa clientèle européenne et à identifier les sous-catégories de produits présentant les plus forts potentiels commerciaux.</p>
 <p>Le jeu de données étant fictif et conçu à des fins d'exploitation analytique, certaines informations nécessaires à une analyse commerciale complète ne sont pas disponibles. Afin de pouvoir répondre à une problématique métier cohérente, plusieurs hypothèses et conventions méthodologiques sont donc définies.</p>
 <h2 id="2.-Hypoth%C3%A8ses-et-conventions-m%C3%A9thodologiques">2. Hypothèses et conventions méthodologiques<a class="anchor-link" href="#2.-Hypoth%C3%A8ses-et-conventions-m%C3%A9thodologiques">¶</a></h2><h3 id="2.1.-Conversion-des-devises">2.1. Conversion des devises<a class="anchor-link" href="#2.1.-Conversion-des-devises">¶</a></h3><p>Les prix catalogue (Unit Price USD) et les coûts de production (Unit Cost USD) sont exprimés en dollars américains dans le dataset. Pour comparer les marchés européens sur une base monétaire homogène, tous les indicateurs sont exprimés en euros (EUR). Les colonnes USD d’origine sont conservées pour assurer la traçabilité.</p>
-<p><strong>Taux de référence</strong> : les prix et coûts fournit dans le dataset ne sont pas datés. La conversion repose donc sur un taux de référence unique par devise, défini comme la moyenne simple des taux journaliers de la table Exchange Rates sur la période couverte par la table Sales. Ce taux est un parti pris méthodologique, lié aux limites d’un jeu de données fictif.</p>
+<p><strong>Taux de référence</strong> : les prix et coûts fournis dans le dataset ne sont pas datés. La conversion repose donc sur un taux de référence unique par devise, défini comme la moyenne simple des taux journaliers de la table Exchange Rates sur la période couverte par la table Sales. Ce taux est un parti pris méthodologique, lié aux limites d’un jeu de données fictif.</p>
 <p>Ce taux est appliqué uniformément à l'ensemble des produits, indépendamment de la date des ventes.</p>
 <h3 id="2.2.-Interpr%C3%A9tation-du-prix-de-vente">2.2. Interprétation du prix de vente<a class="anchor-link" href="#2.2.-Interpr%C3%A9tation-du-prix-de-vente">¶</a></h3><p>La documentation du dataset définit <code>Unit Price USD</code> comme le prix catalogue du produit, et non comme le prix de vente effectivement enregistré pour chaque transaction.</p>
 <p>En l'absence d'informations sur les éventuelles remises, les variations tarifaires ou les politiques de fixation des prix selon les marchés, le prix catalogue est considéré comme le prix effectivement appliqué à chaque vente, sans variation au cours de la période étudiée. Ce parti pris s'applique uniquement car il s'agit d'un cas fictif et afin de pouvoir exploiter les données dans le cadre d'un projet de portfolio et ne reflète pas une pratique acceptable en situation réelle, où l'on devrait demander à l'entreprise les informations manquantes pour la bonne réalisation de cette analyse.</p>
@@ -8111,12 +8111,12 @@ a.anchor-link {
 <span class="kn">from</span><span class="w"> </span><span class="nn">sqlalchemy</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_engine</span><span class="p">,</span> <span class="n">URL</span>
 
 
-<span class="n">fichier_metadata</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Users\marie\Desktop\DATA\PORTFOLIO\PROJET ELECTRONICS ECOMMERCE\archive (2)\Data_Dictionary.csv"</span>
-<span class="n">fichier_sales</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Users\marie\Desktop\DATA\PORTFOLIO\PROJET ELECTRONICS ECOMMERCE\archive (2)\Sales.csv"</span>
-<span class="n">fichier_products</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Users\marie\Desktop\DATA\PORTFOLIO\PROJET ELECTRONICS ECOMMERCE\archive (2)\Products.csv"</span>
-<span class="n">fichier_customer</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Users\marie\Desktop\DATA\PORTFOLIO\PROJET ELECTRONICS ECOMMERCE\archive (2)\Customers.csv"</span>
-<span class="n">fichier_exchange_rates</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Users\marie\Desktop\DATA\PORTFOLIO\PROJET ELECTRONICS ECOMMERCE\archive (2)\Exchange_Rates.csv"</span>
-<span class="n">fichier_stores</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Users\marie\Desktop\DATA\PORTFOLIO\PROJET ELECTRONICS ECOMMERCE\archive (2)\Stores.csv"</span>
+<span class="n">fichier_metadata</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"chemin doc"</span>
+<span class="n">fichier_sales</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"chemin doc"</span>
+<span class="n">fichier_products</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"chemin doc"</span>
+<span class="n">fichier_customer</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"chemin doc"</span>
+<span class="n">fichier_exchange_rates</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">chemin doc"</span>
+<span class="n">fichier_stores</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"chemin doc"</span>
 
 
 <span class="n">df_metadata</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
@@ -8679,7 +8679,7 @@ a.anchor-link {
     <span class="p">[</span><span class="s1">'.describe() révèle store_key allant de 0 à 66'</span><span class="p">,</span><span class="s1">'Vérifier la cohérence avec df_stores'</span><span class="p">,</span><span class="s1">'RAS'</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">'o'</span><span class="p">],</span>
     <span class="p">[</span><span class="s1">'.describe() : line_item entre 1 et 7. Cohérent'</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">'o'</span><span class="p">],</span>
     <span class="p">[</span><span class="s1">'.describe() : quantity entre 1 et 10 avec percentile 75% = 4. Cohérent'</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">'o'</span><span class="p">],</span>
-    <span class="p">[</span><span class="s1">'différence order_date et delivery_date'</span><span class="p">,</span><span class="s2">"S'assurer que les delivery_dates sont postèrieures à order_date"</span><span class="p">,</span><span class="s1">'Toutes les delivery_date sont &gt; aux order_date'</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">'o'</span><span class="p">],</span>
+    <span class="p">[</span><span class="s1">'différence order_date et delivery_date'</span><span class="p">,</span><span class="s2">"S'assurer que les delivery_dates sont postérieures à order_date"</span><span class="p">,</span><span class="s1">'Toutes les delivery_date sont &gt; aux order_date'</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">'o'</span><span class="p">],</span>
     <span class="p">[</span><span class="s2">"currency_code : il faudra l'associer au taux de change de la table dédiée et en fonction de la date de la commande"</span><span class="p">,</span><span class="s2">"Vérifier si le taux de change couvre bien toute la période de sales"</span><span class="p">,</span><span class="s2">"RAS (vérif faite dans l'inspection de df_ex_rates)"</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">'o'</span><span class="p">],</span>
     <span class="p">[</span><span class="s2">"currency_code pour les lignes prises en compte dans l'analyse"</span><span class="p">,</span><span class="s1">'sur SQL, toutes les commandes sont-elles en EUR ou en £'</span><span class="p">,</span><span class="s1">'Résultats : </span><span class="se">\n</span><span class="s1">GBP: 6643 </span><span class="se">\n</span><span class="s1">EUR : 10067'</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">'o'</span><span class="p">],</span>
     <span class="p">[</span><span class="s1">'GBP: 6643 </span><span class="se">\n</span><span class="s1">EUR : 10067'</span><span class="p">,</span><span class="s1">'Vérifier cohérence entre la devise et le pays de la boutique'</span><span class="p">,</span><span class="s1">'RAS'</span><span class="p">,</span><span class="s1">''</span><span class="p">,</span><span class="s1">'o'</span><span class="p">]</span>
@@ -8803,7 +8803,7 @@ x = à faire
 <tr>
 <th class="row_heading level0 row9" id="T_89be8_level0_row9">9</th>
 <td class="data row9 col0" id="T_89be8_row9_col0">différence order_date et delivery_date</td>
-<td class="data row9 col1" id="T_89be8_row9_col1">S'assurer que les delivery_dates sont postèrieures à order_date</td>
+<td class="data row9 col1" id="T_89be8_row9_col1">S'assurer que les delivery_dates sont postérieures à order_date</td>
 <td class="data row9 col2" id="T_89be8_row9_col2">Toutes les delivery_date sont &gt; aux order_date</td>
 <td class="data row9 col3" id="T_89be8_row9_col3"></td>
 <td class="data row9 col4" id="T_89be8_row9_col4">o</td>
@@ -8932,7 +8932,7 @@ memory usage: 4.3+ MB
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Vérififier si les chaînes Order Date et Delivery Date ont le même modèle et sont cohérentes</span>
-<span class="c1"># Résulat : RAS</span>
+<span class="c1"># Résultat : RAS</span>
 <span class="n">motif_sales_date</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'^\d{1,2}/\d{1,2}/\d</span><span class="si">{4}</span><span class="s1">$'</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Les chaînes ont le format n/n/nnnn'</span><span class="p">)</span>
@@ -9989,7 +9989,7 @@ Ligne	currency_code	country	total
 <div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Ce tableau permet de relever les points importants et de viglance ainsi que les modifications à effectuer lors de la phase d'exploration des données.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Ce tableau permet de relever les points importants et de vigilance ainsi que les modifications à effectuer lors de la phase d'exploration des données.</span>
 <span class="c1"># Modifier les noms de data_df et tableau_exploration_df</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -10251,7 +10251,7 @@ memory usage: 1.2+ MB
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Vérififier si toutes les chaînes ont le même modèle et sont cohérentes</span>
-<span class="c1"># Résulat : RAS</span>
+<span class="c1"># Résultat : RAS</span>
 <span class="n">motif_sales_date</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'^\d{1,2}/\d{1,2}/\d</span><span class="si">{4}</span><span class="s1">$'</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Les chaînes ont le format n/n/nnnn'</span><span class="p">)</span>
@@ -11261,7 +11261,7 @@ Name: count, dtype: int64
 <div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Ce tableau permet de relever les points importants et de viglance ainsi que les modifications à effectuer lors de la phase d'exploration des données.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Ce tableau permet de relever les points importants et de vigilance ainsi que les modifications à effectuer lors de la phase d'exploration des données.</span>
 <span class="c1"># Modifier les noms de data_df et tableau_exploration_df</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -11594,7 +11594,7 @@ Name: count, dtype: int64
 <span class="nb">print</span><span class="p">(</span><span class="n">df_products</span><span class="p">[</span><span class="s1">'Unit Price USD'</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="c1"># Résulat : RAS</span>
+<span class="c1"># Résultat : RAS</span>
 
 <span class="c1"># Solution alternative qui permet de détecter l'anomalie automatiquement (évite les erreurs lors de l'examen des résultats du code précédent)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Vérification : toutes les lignes commencent par le symbole $'</span><span class="p">)</span>
@@ -11602,7 +11602,7 @@ Name: count, dtype: int64
 <span class="nb">print</span><span class="p">(</span><span class="n">df_products</span><span class="p">[</span><span class="s1">'Unit Price USD'</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'$'</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="c1"># Résulat : RAS</span>
+<span class="c1"># Résultat : RAS</span>
 
 <span class="c1"># 2 : Vérifier que toutes les données terminent par un chiffre</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Quel est le dernier caractère?'</span><span class="p">)</span>
@@ -11610,7 +11610,7 @@ Name: count, dtype: int64
 <span class="nb">print</span><span class="p">(</span><span class="n">df_products</span><span class="p">[</span><span class="s1">'Unit Price USD'</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="c1"># Résulat : Toutes les valeurs terminent par un espace. Vérifier les 2 derniers caractères</span>
+<span class="c1"># Résultat : Toutes les valeurs terminent par un espace. Vérifier les 2 derniers caractères</span>
 
 <span class="c1"># Regarder si toutes les chaînes ne contiennent qu'un espace à la fin</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Quel sont les combinaisons des 2 derniers caractères?'</span><span class="p">)</span>
@@ -11618,7 +11618,7 @@ Name: count, dtype: int64
 <span class="nb">print</span><span class="p">(</span><span class="n">df_products</span><span class="p">[</span><span class="s1">'Unit Price USD'</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="c1"># Résulat : Toutes les chaînes terminent par un chiffre suivi d'un espace.</span>
+<span class="c1"># Résultat : Toutes les chaînes terminent par un chiffre suivi d'un espace.</span>
 
 <span class="c1"># 3 : Vérifier que toutes les chaînes contiennent un '.' pour exprimer les valeurs décimales</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Les chaînes contiennent un point (valeurs décimales)'</span><span class="p">)</span>
@@ -12445,7 +12445,7 @@ memory usage: 196.8+ KB
     <span class="nb">print</span><span class="p">(</span><span class="n">products</span><span class="p">[</span><span class="n">colonne</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>
     <span class="nb">print</span><span class="p">()</span>
 
-<span class="c1"># Résulat : les données sont déjà propres et cohérentes</span>
+<span class="c1"># Résultat : les données sont déjà propres et cohérentes</span>
 </pre></div>
 </div>
 </div>
@@ -12750,7 +12750,7 @@ Name: count, dtype: int64
     <span class="nb">print</span><span class="p">(</span><span class="s1">'Combinaison testée : '</span><span class="p">,</span> <span class="n">colonnes</span><span class="p">)</span>
     <span class="n">display</span><span class="p">(</span><span class="n">products</span><span class="p">[</span><span class="n">products</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="n">colonnes</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">False</span><span class="p">)])</span>
 
-<span class="c1"># Résultat : Mener vérifiactions sur la combinaison : ['brand','color','unit_cost_usd'] auprès du client</span>
+<span class="c1"># Résultat : Mener vérifications sur la combinaison : ['brand','color','unit_cost_usd'] auprès du client</span>
 </pre></div>
 </div>
 </div>
@@ -13424,7 +13424,7 @@ Combinaison testée :  product_key
 <div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Ce tableau permet de relever les points importants et de viglance ainsi que les modifications à effectuer lors de la phase d'exploration des données.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Ce tableau permet de relever les points importants et de vigilance ainsi que les modifications à effectuer lors de la phase d'exploration des données.</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
@@ -13959,7 +13959,7 @@ Name: Square Meters, dtype: float64</pre>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Les chaînes sont au format :'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df_stores</span><span class="p">[</span><span class="s1">'Open Date'</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="c1"># Résulat : toutes au format str</span>
+<span class="c1"># Résultat : toutes au format str</span>
 
 
 <span class="c1"># Vérification </span>
@@ -13968,7 +13968,7 @@ Name: Square Meters, dtype: float64</pre>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">df_stores</span><span class="p">[</span><span class="s1">'Open Date'</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">motif_df_stores_open_date</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="c1"># Résulat : tout est au format nn/nn/yyyy</span>
+<span class="c1"># Résultat : tout est au format nn/nn/yyyy</span>
 
 <span class="c1"># Déterminer si format dd/mm/yyyy ou mm/dd/yyyy</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Valeurs associées au 1er élément du format :'</span><span class="p">)</span>
@@ -14306,7 +14306,7 @@ Name: open_date, dtype: object</pre>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [64]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Ce tableau permet de relever les points importants et de viglance ainsi que les modifications à effectuer lors de la phase d'exploration des données.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Ce tableau permet de relever les points importants et de vigilance ainsi que les modifications à effectuer lors de la phase d'exploration des données.</span>
 
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -14338,7 +14338,7 @@ Name: open_date, dtype: object</pre>
      <span class="s1">'Modifier au format date et au format YYYY-MM-DD'</span><span class="p">,</span>
      <span class="s1">'o'</span><span class="p">],</span>
     
-    <span class="p">[</span><span class="s1">'2243 occurences de chaque devise'</span><span class="p">,</span> 
+    <span class="p">[</span><span class="s1">'2243 occurrences de chaque devise'</span><span class="p">,</span> 
      <span class="s1">'Comparer ce nombre à la période étudiée dans sales'</span><span class="p">,</span> 
      <span class="s1">'toute la période de sales est couverte par ex_rates'</span><span class="p">,</span> 
      <span class="s1">''</span><span class="p">,</span> 
@@ -14464,7 +14464,7 @@ x = à faire
 </tr>
 <tr>
 <th>4</th>
-<td>2243 occurences de chaque devise</td>
+<td>2243 occurrences de chaque devise</td>
 <td>Comparer ce nombre à la période étudiée dans sales</td>
 <td>toute la période de sales est couverte par ex_rates</td>
 <td></td>
@@ -14610,7 +14610,7 @@ memory usage: 263.0+ KB
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Les chaînes sont au format :'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df_ex_rates</span><span class="p">[</span><span class="s1">'Date'</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="nb">type</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="c1"># Résulat : toutes au format str</span>
+<span class="c1"># Résultat : toutes au format str</span>
 
 
 <span class="c1"># Vérification </span>
@@ -14619,7 +14619,7 @@ memory usage: 263.0+ KB
 
 <span class="nb">print</span><span class="p">(</span><span class="n">df_ex_rates</span><span class="p">[</span><span class="s1">'Date'</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">motif_df_stores_open_date</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">dropna</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="c1"># Résulat : tout est au format nn/nn/yyyy</span>
+<span class="c1"># Résultat : tout est au format nn/nn/yyyy</span>
 
 <span class="c1"># Déterminer si format dd/mm/yyyy ou mm/dd/yyyy</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Valeurs associées au 1er élément du format :'</span><span class="p">)</span>
@@ -14822,9 +14822,9 @@ memory usage: 263.0+ KB
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Valeurs présentes dans currency : '</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">df_ex_rates</span><span class="p">[</span><span class="s1">'Currency'</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="c1"># résultat : 2243 occurences pour chaque devise</span>
+<span class="c1"># résultat : 2243 occurrences pour chaque devise</span>
 
-<span class="c1"># Comparaison du nombre d'occurences avec la période étudiée dans sales</span>
+<span class="c1"># Comparaison du nombre d'occurrences avec la période étudiée dans sales</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Longueur période étudiée dans sales :'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">((</span><span class="n">sales</span><span class="p">[</span><span class="s1">'order_date'</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">sales</span><span class="p">[</span><span class="s1">'order_date'</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
